@@ -1,0 +1,6 @@
+/.venv
+
+__pycache__/
+
+note_to_self.txt
+Models/
