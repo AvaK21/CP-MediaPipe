@@ -5,10 +5,14 @@ The approach relies on landmark geometry relative to other points on the hand â€
 
 ## Results
 
-<div>
-Video Placeholder
-</div>
+### Video
 
+<img width="400"  alt="HandTracking_ten" src="https://github.com/user-attachments/assets/bd1ca355-5a68-4eb4-bc5d-3d01c74d8a02" />
+
+[Full Video](https://github.com/AvaK21/CP-MediaPipe/releases/download/1.0/HandTracking.1.mp4)
+> Click on link above to download a video of system working
+
+### Pictures
 <table>
   <tr>
     <td><img src="media/zero.png" width="250"><br>Zero</td>
