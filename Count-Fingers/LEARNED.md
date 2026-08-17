@@ -9,80 +9,35 @@ The approach relies on landmark geometry relative to other points on the hand â€
 Video Placeholder
 </div>
 
-<div style="display: flex; flex-wrap: wrap; gap: 10px;">
-    <div>
-        <img src="media/zero.png" width="250">
-        <p>Zero</p>
-    </div>
-    <div>
-        <img src="media/one.png" width="250">
-        <p>One</p>
-    </div>
-    <div>
-        <img src="media/two.png" width="250">
-        <p>Two</p>
-    </div> 
-    <div>
-        <img src="media/three.png" width="250">
-        <p>Three</p>
-    </div>
-    <div>
-        <img src="media/four.png" width="250">
-        <p>Four</p>
-    </div>
-    <div>
-        <img src="media/five.png" width="250">
-        <p>Five</p>
-    </div>
-    <div>
-        <img src="media/six.png" width="250">
-        <p>Six</p>
-    </div>
-    <div>
-        <img src="media/seven.png" width="250">
-        <p>Seven</p>
-    </div>
-    <div>
-        <img src="media/eight_2.png" width="250">
-        <p>Eight - no thumbs</p>
-    </div>
-    <div>
-        <img src="media/nine.png" width="250">
-        <p>Nine</p>
-    </div>
-    <div>
-        <img src="media/ten.png" width="250">
-        <p>Ten</p>
-    </div>
-    <div>
-        <img src="media/five_2.png" width="250">
-        <p>Five - all fingers extended one hand</p>
-    </div>
-    <div>
-        <img src="media/flipped_ten.png" width="250">
-        <p>Ten - hands flipped</p>
-    </div>
-    <div>
-        <img src="media/ten_1.png" width="250">
-        <p>Ten</p>
-    </div>
-    <div>
-        <img src="media/thumbs_down.png" width="250">
-        <p>Two - Thumbs down</p>
-    </div>
-    <div>
-        <img src="media/thumbs_out.png" width="250">
-        <p>Two - Thumbs outward</p>
-    </div>
-    <div>
-        <img src="media/two_2.png" width="250">
-        <p>Two - Thumbs inward</p>
-    </div>
-    <div>
-        <img src="media/two_3.png" width="250">
-        <p>Two - Thumbs uo</p>
-    </div>
-</div>
+<table>
+  <tr>
+    <td><img src="media/zero.png" width="250"><br>Zero</td>
+    <td><img src="media/one.png" width="250"><br>One</td>
+    <td><img src="media/two.png" width="250"><br>Two</td>
+    <td><img src="media/three.png" width="250"><br>Three</td>
+    <td><img src="media/four.png" width="250"><br>Four</td>
+  </tr>
+  <tr>
+    <td><img src="media/five.png" width="250"><br>Five</td>
+    <td><img src="media/six.png" width="250"><br>Six</td>
+    <td><img src="media/seven.png" width="250"><br>Seven</td>
+    <td><img src="media/eight_2.png" width="250"><br>Eight</td>
+    <td><img src="media/nine.png" width="250"><br>Nine</td>
+  </tr>
+  <tr>
+    <td><img src="media/ten.png" width="250"><br>Ten</td>
+    <td><img src="media/five_2.png" width="250"><br>Five - all fingers extend on one of the two hands</td>
+    <td><img src="media/flipped_ten.png" width="250"><br>Ten - hands flipped</td>
+    <td><img src="media/ten_1.png" width="250"><br>Ten</td>
+    <td><img src="media/thumbs_down.png" width="250"><br>Two - Thumbs Down</td>
+  </tr>
+  <tr>
+    <td><img src="media/thumbs_out.png" width="250"><br>Two - Thumbs Outward</td>
+    <td><img src="media/two_2.png" width="250"><br>Two - Thumbs Inward</td>
+    <td><img src="media/two_3.png" width="250"><br>Thumbs Up</td>
+  </tr>
+</table>
+
 
 ## Extension detection
  

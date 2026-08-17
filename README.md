@@ -13,55 +13,26 @@ Models: gesture_recognizer.task and hand_landmarker.task from Google's MediaPipe
 
 ### Selected Project Result
 
-<h4>Solid</h4>
-<div style="display: flex; gap: 20px; flex-wrap: wrap;">
-  <div>
-    <img src="Solid/images/pointing_up.png" width="350">
-    <p>Pointing up</p>
-  </div>
-  <div>
-    <img src="Solid/images/victory.png" width="350">
-    <p>Victory</p>
-  </div>
-  <div>
-    <img src="Solid/images/none.png" width="350">
-    <p>None (No hands are present)</p>
-  </div>
-</div>
-
-<h4>Heros</h4>
-<div style="display: flex; gap: 20px; flex-wrap: wrap;">
-  <div>
-    <img src="Heros/media/iron-man.jpg" width="350">
-    <p>Iron Man (Pulsing Blue)</p>
-  </div>
-  <div>
-    <img src="Heros/media/hulk.jpg" width="350">
-    <p>Hulk (Neopixels turn green in order)</p>
-  </div>
-  <div>
-    <img src="Heros/media/spiderman.jpg" width="350">
-    <p>Spiderman (Neopixels switch between Red and Blue)</p>
-  </div>
-</div>
-
-<h4>Count-Fingers</h4>
-<div style="display: flex; gap: 20px; flex-wrap: wrap;">
-    <div>
-    <img src="Count-Fingers/media/ten.png" width="350">
-    <p>Ten</p>
-  </div>
-  <div>
-    <img src="Count-Fingers/media/thumbs_out.png" width="350">
-    <p>Two: Thumbs pointing outwards</p>
-  </div>
-  <div>
-    <img src="Count-Fingers/media/five_2.png" width="350">
-    <p>Five: All extended fingers on one of two hands in the frame</p>
-  </div>
-</div>
-
-
+<table>
+<tr>
+<td>Solid</td>
+<td><img src="Solid/images/pointing_up.png" width="350"/><br>Pointing up</td>
+<td><img src="Solid/images/victory.png" width="350"/><br>Victory</td>
+<td><img src="Solid/images/none.png" width="350"/><br>None (No hands are present) </td>
+</tr>
+<tr>
+<td>Heros</td>
+<td><img src="Heros/media/iron-man.jpg" width="350"/><br>Iron Man (Pulsing Blue)</td>
+<td><img src="Heros/media/hulk.jpg" width="350"/><br>Hulk - (Neopixels turn green in order)</td>
+<td><img src="Heros/media/spiderman.jpg" width="350"/><br>Spiderman - (Neopixels switch between Red and Blue)</td>
+</tr>
+<tr>
+<td>Count-Fingers</td>
+<td><img src="Count-Fingers/media/ten.png" width="350"/><br>Ten</td>
+<td><img src="Count-Fingers/media/thumbs_out.png" width="350"/><br>Two: Thumbs pointing outwards</td>
+<td><img src="Count-Fingers/media/five_2.png" width="350"/><br>Five: All extended fingers on one of two hands in the frame</td>
+</tr>
+</table>
 
 > These are some of the results of each poject. Either pictures or a video is avaiable on each project's LEARNED.md
 
