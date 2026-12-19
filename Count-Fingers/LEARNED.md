@@ -50,7 +50,7 @@ The approach relies on landmark geometry relative to other points on the hand �
 A finger counts as extended when **both** conditions hold:
  
 1. **Straightness** — the angle at PIP–DIP–TIP is greater than `EXTENDED_FINGER_THRESHOLD = 170°`. A straight finger's PIP-DIP-TIP angle approaches 180°; a curled finger's is smaller.
-2. **Direction** — `dot(MCP→TIP, MCP→WRIST) < 0`. The tip must point *away* from the wrist. Without this check, a finger that's straight but folded flat across the palm (rather than sticking up) would still pass the angle test and get misclassified as extended.
+2. **Direction** — `dot(PIP→TIP, PIP→WRIST) < 0`. The tip must point *away* from the wrist. Without this check, a finger that's straight but folded flat across the palm (rather than sticking up) would still pass the angle test and get misclassified as extended.
 
 ### Thumb
  
