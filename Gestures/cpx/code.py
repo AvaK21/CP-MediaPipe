@@ -8,16 +8,21 @@ import gc
 DEBUG = "line"
 
 DEFAULT_BRIGHTNESS  = 0.05
-
+#RGB
+RED = (255,0,0)
+ORANGE = (255,80,0)
+YELLOW = (255,255,0)
 GREEN = (0,255,0)
 BLUE = (0,0,255)
-YELLOW = (255,255,0)
 BLUEISH = (0,100,255)
+# Purple
+PURPLE = (60,0,200)
+PINK = (255,0,203)
 MAGENTA = (255,0,255)
-ORANGE = (255,120,0)
-RED = (255,0,0)
-NONE = (0,0,0)
 WHITE = (255,255,255)
+# Test colors
+
+OFF = (0,0,0)
 
 INTERVAL = 0.20
 
@@ -33,7 +38,39 @@ if serial is None:
 
 
 def idle():
-    cp.pixels.fill(NONE)
+    cp.pixels.fill(OFF)
+
+
+ACTIONS = {
+    "idle": OFF,
+    "Fist": RED,
+    "Peace": PURPLE,
+    "Hunger Games": ORANGE,
+    "Open Palm": BLUEISH,
+    "Three": YELLOW,
+    "Gun": GREEN,
+    "Puppet": WHITE,
+    "Call": BLUE,
+    "Okay": MAGENTA,
+    "Star Trek": YELLOW,
+    "Spiderman": BLUE,
+    "Rock n' Roll": RED,
+    "Thumb Unknown": GREEN,
+    "Thumb Up": GREEN,
+    "Thumb Down": RED,
+    "Thumb Left": BLUE,
+    "Thumb Right": BLUE,
+    "Fancy": MAGENTA,
+    "Ring": ORANGE,
+    "You are so Kind": GREEN,
+    "Pointing": BLUE,
+    "W": WHITE,
+    "Four Fingers": YELLOW,
+    "Check": GREEN,
+    "ILY": PINK,
+    "Unknown33": OFF,
+
+}
 
 
 
@@ -68,6 +105,12 @@ while True:
 
                 if left is "None":
                     idle()
+
+                if left in ACTIONS:
+                    cp.pixels.fill(ACTIONS[left])
+                else:
+                    cp.pixels.fill(OFF)
+                    print(f"Unknown gesture: {left}")
 
 
 
