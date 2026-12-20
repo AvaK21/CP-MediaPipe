@@ -10,16 +10,25 @@ DEBUG = "line"
 DEFAULT_BRIGHTNESS  = 0.05
 #RGB
 RED = (255,0,0)
+PEACH = (255,40,40)
 ORANGE = (255,80,0)
+GOLD = (255,170,0)
 YELLOW = (255,255,0)
+LIME = (100,255,0)
+MINT = (10,255,100)
 GREEN = (0,255,0)
+TEAL = (0,255,100)
+CYAN = (0,255,50)
 BLUE = (0,0,255)
-BLUEISH = (0,100,255)
+SKY = (0,100,255)
 # Purple
-PURPLE = (60,0,200)
+INDIGO = (60,0,255)
+PURPLE = (100,0,255)
+MAGENTA = (200,0,40)
 PINK = (255,0,203)
-MAGENTA = (255,0,255)
+CREAM = (255, 140,  40)
 WHITE = (255,255,255)
+GRAY = (35,35,35)
 # Test colors
 
 OFF = (0,0,0)
@@ -46,29 +55,30 @@ ACTIONS = {
     "Fist": RED,
     "Peace": PURPLE,
     "Hunger Games": ORANGE,
-    "Open Palm": BLUEISH,
+    "Open Palm": SKY,
     "Three": YELLOW,
-    "Gun": GREEN,
-    "Puppet": WHITE,
-    "Call": BLUE,
-    "Okay": MAGENTA,
-    "Star Trek": YELLOW,
+    "Gun": LIME,
+    "Puppet": MAGENTA,
+    "Call": MINT,
+    "Okay": CREAM,
+    "Star Trek": PEACH,
     "Spiderman": BLUE,
-    "Rock n' Roll": RED,
+    "Rock n' Roll": GRAY,
     "Thumb Unknown": GREEN,
     "Thumb Up": GREEN,
     "Thumb Down": RED,
     "Thumb Left": BLUE,
-    "Thumb Right": BLUE,
-    "Fancy": MAGENTA,
-    "Ring": ORANGE,
-    "You are so Kind": GREEN,
-    "Pointing": BLUE,
-    "W": WHITE,
-    "Four Fingers": YELLOW,
-    "Check": GREEN,
+    "Thumb Right": YELLOW,
+    "Fancy": GOLD,
+    "Ring": CREAM,
+    "You are so Kind": RED,
+    "Pointing": WHITE,
+    "W": TEAL,
+    "Four": INDIGO,
+    "Check": CYAN,
     "ILY": PINK,
     "Unknown33": OFF,
+    "None": OFF,
 
 }
 
@@ -105,9 +115,20 @@ while True:
 
                 if left is "None":
                     idle()
-
-                if left in ACTIONS:
+                # There is 1 hand
+                if right is "None":
                     cp.pixels.fill(ACTIONS[left])
+                # There are 2 hands of the same gesture
+                elif left is right and left in ACTIONS:
+                    cp.pixels.fill(ACTIONS[left])
+                # There are 2 hands of different gestures
+                elif left in ACTIONS and right in ACTIONS:
+                    for i in range(10):
+                        if i <=5:
+                            cp.pixels[i] = (ACTIONS[left])
+                        else:
+                            cp.pixels.fill(ACTIONS[right])
+
                 else:
                     cp.pixels.fill(OFF)
                     print(f"Unknown gesture: {left}")
