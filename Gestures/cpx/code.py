@@ -59,8 +59,14 @@ THUMBS_RIGHT_GROUPS = [[2,2],[1,3],[0,4],[9,5],[8,6],[7,7]]
 THUMB_LEFT_COLOR = BLUE
 THUMB_RIGHT_COLOR = YELLOW
 
+HEART_STEP = 25
+heart_color = 255
+heart_direction = 1
 
-
+IRON_MAN_STEP = 30
+iron_man_color = 0
+iron_man_direction = 1
+IRON_MAN_BRIGHTNESS = 0.2
 
 def idle():
     cp.pixels.fill(OFF)
@@ -139,6 +145,7 @@ def thumbs_left():
 
 def thumbs_right():
     global thumb_right_direction, thumb_right_count
+
     if thumb_right_direction == 1: 
 
         left, right = THUMBS_RIGHT_GROUPS[thumb_right_count]      
@@ -158,7 +165,28 @@ def thumbs_right():
             thumb_right_count -= 1
 
 
- 
+def heart():
+    global heart_color, heart_direction
+    heart_color += heart_direction * HEART_STEP
+    if heart_color >= 255:
+        heart_color = 255
+        heart_direction = -1
+    elif heart_color <= 75:
+        heart_color = 75
+        heart_direction = 1
+    cp.pixels.fill((heart_color,0,150)) 
+
+
+def iron_man():
+    global iron_man_color, iron_man_direction
+    iron_man_color += iron_man_direction * IRON_MAN_STEP
+    if iron_man_color >= 255:
+        iron_man_color = 255
+        iron_man_direction = -1
+    elif iron_man_color <= 50:
+        iron_man_color = 50
+        iron_man_direction = 1
+    cp.pixels.fill((0,0,iron_man_color))
 
 def clear():
     cp.pixels.fill(OFF)
@@ -170,8 +198,8 @@ SPECIAL_ANIMATIONS = {
     "Thumb Down": thumbs_down,
     "Thumb Left": thumbs_left,
     "Thumb Right": thumbs_right,
-    "ILY": lambda: cp.pixels.fill(PINK), # beating heart 
-    "Open Palm": lambda: cp.pixels.fill(SKY), # beating blue (iron man)
+    "ILY": heart, # beating heart
+    "Open Palm": iron_man, # beating blue (iron man)
     "Okay": lambda: cp.pixels.fill(CREAM), # rainbow swirl
     "Four": lambda: cp.pixels.fill(INDIGO), # top, left, right, bottom light up
     "Three": lambda: cp.pixels.fill(YELLOW), # three are lighted up
@@ -224,6 +252,17 @@ def clear_thumbs_right():
     thumb_right_direction = 1
     cp.pixels.fill(OFF)
 
+def clear_heart():
+    global heart_color, heart_direction
+    heart_color = 255
+    heart_direction = 1
+    cp.pixels.fill(OFF)
+
+def clear_iron_man():
+    global iron_man_color, iron_man_direction
+    iron_man_color = 0
+    iron_man_direction = 1
+    cp.pixels.fill(OFF)
 
 CLEAR_ANIMATIONS = {
     "Spiderman": clear_spiderman,
@@ -252,7 +291,7 @@ CLEAR_ANIMATIONS = {
     "W": clear,
     "Four": clear,
     "Check": clear,
-    "ILY": clear,
+    "ILY": clear_heart,
     "unknown33": clear,
     "None": clear,
 }
