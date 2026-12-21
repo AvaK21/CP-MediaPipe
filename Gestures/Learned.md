@@ -26,3 +26,8 @@ Sinerios:
 no hands - idle
 
 CPX is green at the start, goes idle when the message has left is "None" (aka there is no hands)
+
+
+elif left is right and left in ACTIONS:
+- only works if the strings of left and right is length of 10 or less for the cpx. So have to do ==
+- is checks if the object is the same, == checks that the values are the same

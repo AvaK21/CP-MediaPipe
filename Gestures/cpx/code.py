@@ -32,36 +32,144 @@ CANDLE = (255, 90, 20)
 OFF = (0,0,0)
 
 INTERVAL = 0.20
+spiderman_state = False
+
+THOR_LEFT_START = 9
+THOR_RIGHT_START = 0
+thor_left = THOR_LEFT_START
+thor_right = THOR_RIGHT_START
+thor_direction = 1  
+
+THUMB_DOWN_L_START = 4
+THUMB_DOWN_R_START = 5
+thumb_down_left = THUMB_DOWN_L_START
+thumb_down_right = THUMB_DOWN_R_START
+thumb_down_direction = 1
 
 
-serial = usb_cdc.data
-if serial is None:
+thumb_left_direction = 1
+thumb_left_count = 0
+thumb_right_direction = 1
+thumb_right_count = 0
 
-    while True:
-        cp.pixels.fill((30, 0, 0))
-        time.sleep(0.3)
-        cp.pixels.fill(0)
-        time.sleep(0.3)
+thumbs_up   = ([[9, 0], [8, 1], [7, 2], [6, 3], [5, 4]], GREEN)   # outer → inner
+thumbs_down = ([[4, 5], [3, 6], [2, 7], [1, 8], [0, 9]], RED)     # inner → outer
+THUMBS_LEFT_GROUPS = [[7,7], [8,6],[9,5],[0,4],[1,3],[2,2]]
+THUMBS_RIGHT_GROUPS = [[2,2],[1,3],[0,4],[9,5],[8,6],[7,7]]
+THUMB_LEFT_COLOR = BLUE
+THUMB_RIGHT_COLOR = YELLOW
+
+
 
 
 def idle():
     cp.pixels.fill(OFF)
+    cp.pixels.brightness = DEFAULT_BRIGHTNESS
 
 def spiderman():
-    # Change to be the alternate red and blue colors
+    global spiderman_state
+    a,b = (RED,BLUE) if spiderman_state else (BLUE,RED)
     for i in range(10):
-        cp.pixels[i] = BLUEISH
-        time.sleep(0.05)
-    for i in range(10):
-        cp.pixels[i] = OFF
-        time.sleep(0.05)
+        cp.pixels[i] = a if i%2 == 0 else b
+    spiderman_state = not spiderman_state
+
+def thumbs_up():
+    global thor_left, thor_right, thor_direction
+    if thor_direction == 1: 
+        cp.pixels[thor_left] = GREEN
+        cp.pixels[thor_right] = GREEN
+        thor_left -= 1
+        thor_right += 1
+        if thor_right >= 5 or thor_left < 5:
+            thor_direction = -1  
+            thor_left = 5
+            thor_right = 4
+    else:  
+        cp.pixels[thor_left] = OFF
+        cp.pixels[thor_right] = OFF
+        thor_left += 1
+        thor_right -= 1
+        if thor_left > THOR_LEFT_START or thor_right < THOR_RIGHT_START:
+            thor_direction = 1  
+            thor_left = THOR_LEFT_START
+            thor_right = THOR_RIGHT_START
+
+def thumbs_down():
+    global thumb_down_left, thumb_down_right, thumb_down_direction
+    if thumb_down_direction == 1: 
+        cp.pixels[thumb_down_left] = RED
+        cp.pixels[thumb_down_right] = RED
+        thumb_down_left -= 1
+        thumb_down_right += 1
+        if thumb_down_right > 9 or thumb_down_left < 0:
+            thumb_down_direction = -1  
+            thumb_down_left = 0
+            thumb_down_right = 9
+            # thumb_down_left = 4
+            # thumb_down_right = 5
+    else:  
+        cp.pixels[thumb_down_left] = OFF
+        cp.pixels[thumb_down_right] = OFF
+        thumb_down_left += 1
+        thumb_down_right -= 1
+        if thumb_down_left > THUMB_DOWN_L_START or thumb_down_right < THUMB_DOWN_R_START:
+            thumb_down_direction = 1  
+            thumb_down_left = THUMB_DOWN_L_START
+            thumb_down_right = THUMB_DOWN_R_START
+
+def thumbs_left():
+    global thumb_left_direction, thumb_left_count
+    if thumb_left_direction == 1: 
+
+        left, right = THUMBS_LEFT_GROUPS[thumb_left_count]      
+        cp.pixels[left] = THUMB_LEFT_COLOR
+        cp.pixels[right] = THUMB_LEFT_COLOR
+        if thumb_left_count >= len(THUMBS_LEFT_GROUPS) - 1:
+            thumb_left_direction = -1  
+        else:
+            thumb_left_count += 1
+    else:
+        left, right = THUMBS_LEFT_GROUPS[thumb_left_count]
+        cp.pixels[left] = OFF
+        cp.pixels[right] = OFF  
+        if thumb_left_count is 0:
+            thumb_left_direction = 1  
+        else:
+            thumb_left_count -= 1
+
+def thumbs_right():
+    global thumb_right_direction, thumb_right_count
+    if thumb_right_direction == 1: 
+
+        left, right = THUMBS_RIGHT_GROUPS[thumb_right_count]      
+        cp.pixels[left] = THUMB_RIGHT_COLOR
+        cp.pixels[right] = THUMB_RIGHT_COLOR
+        if thumb_right_count >= len(THUMBS_RIGHT_GROUPS) - 1:
+            thumb_right_direction = -1  
+        else:
+            thumb_right_count += 1
+    else:
+        left, right = THUMBS_RIGHT_GROUPS[thumb_right_count]
+        cp.pixels[left] = OFF
+        cp.pixels[right] = OFF  
+        if thumb_right_count is 0:
+            thumb_right_direction = 1  
+        else:
+            thumb_right_count -= 1
+
+
+ 
+
+def clear():
+    cp.pixels.fill(OFF)
+
 
 SPECIAL_ANIMATIONS = {
     "Spiderman": spiderman,
-    "Thumb Up": lambda: cp.pixels.fill(GREEN), # pixels do thor motion in direction
-    "Thumb Down": lambda: cp.pixels.fill(RED),
-    "Thumb Left": lambda: cp.pixels.fill(BLUE),
-    "Thumb Right": lambda: cp.pixels.fill(YELLOW),
+    "Thumb Up": thumbs_up, # pixels do thor motion in direction
+    "Thumb Down": thumbs_down,
+    "Thumb Left": thumbs_left,
+    "Thumb Right": thumbs_right,
     "ILY": lambda: cp.pixels.fill(PINK), # beating heart 
     "Open Palm": lambda: cp.pixels.fill(SKY), # beating blue (iron man)
     "Okay": lambda: cp.pixels.fill(CREAM), # rainbow swirl
@@ -77,12 +185,76 @@ SPECIAL_ANIMATIONS = {
     "Gun": lambda: cp.pixels.fill(LIME), # flash light on and off
     "Star Trek": lambda: cp.pixels.fill(PEACH), # first 2 yellow, the next 2 white, repeat? slow move up
     "Rock n' Roll": lambda: cp.pixels.fill(GRAY), # pulse?
-    "Fancy": lambda: cp.pixels.fill(GOLD), # botton right, 2 bottom left, 3 bottom right 2 top left the only botton right and repeat
+    "Fancy": lambda: cp.pixels.fill(GOLD), # botton right, 2 bottom left, 3 bottom right 2 top left the only botton right and repeat (or like strange sparke)
     "Ring": lambda: cp.pixels.fill(CREAM), # top 2 white, rest gold with pulse brightness
     "You are so Kind": lambda: cp.pixels.fill(RED), # red and white or just red pulse
     "Pointing": lambda: cp.pixels.fill(WHITE), # top 3 and bottom 1 opposite side, turn off repeat in different circle, far away one first, then 2 outer, then inner
     "W": lambda: cp.pixels.fill(TEAL), # 2 center and 2 bottom, then 2 bottom off and 2 top on, 2 top off and repeat
     
+}
+
+def clear_spiderman():
+    global spiderman_state
+    spiderman_state = False
+    cp.pixels.fill(OFF)
+
+def clear_thumbs_up():
+    global thor_left, thor_right, thor_direction
+    thor_left = THOR_LEFT_START
+    thor_right = THOR_RIGHT_START
+    thor_direction = 1  
+    cp.pixels.fill(OFF)
+
+def clear_thumbs_down():
+    global thumb_down_left, thumb_down_right, thumb_down_direction
+    thumb_down_left = THUMB_DOWN_L_START
+    thumb_down_right = THUMB_DOWN_R_START
+    thumb_down_direction = 1
+    cp.pixels.fill(OFF)
+
+def clear_thumbs_left():
+    global thumb_left_count, thumb_left_direction
+    thumb_left_count = 0
+    thumb_left_direction = 1
+    cp.pixels.fill(OFF)
+
+def clear_thumbs_right():
+    global thumb_right_count, thumb_right_direction
+    thumb_right_count = 0
+    thumb_right_direction = 1
+    cp.pixels.fill(OFF)
+
+
+CLEAR_ANIMATIONS = {
+    "Spiderman": clear_spiderman,
+    "idle": clear,
+    "Fist": clear,
+    "Claw": clear,     
+    "Peace": clear,
+    "Hunger Games": clear,
+    "Open Palm": clear,
+    "Three": clear,
+    "Gun": clear,
+    "Puppet": clear,
+    "Call": clear,
+    "Okay": clear,
+    "Star Trek": clear,
+    "Rock n' Roll": clear,
+    "Thumb Unknown": clear,
+    "Thumb Up": clear_thumbs_up,
+    "Thumb Down": clear_thumbs_down,
+    "Thumb Left": clear_thumbs_left,
+    "Thumb Right": clear_thumbs_right,
+    "Fancy": clear,
+    "Ring": clear,
+    "You are so Kind": clear,
+    "Pointing": clear,
+    "W": clear,
+    "Four": clear,
+    "Check": clear,
+    "ILY": clear,
+    "unknown33": clear,
+    "None": clear,
 }
 
 
@@ -114,11 +286,25 @@ ACTIONS = {
     "Four": INDIGO,
     "Check": CYAN,
     "ILY": PINK,
-    "Unknown33": OFF,
+    "unknown33": OFF,
     "None": OFF,
 
 }
 
+
+
+
+
+
+# Code Loop
+serial = usb_cdc.data
+if serial is None:
+
+    while True:
+        cp.pixels.fill((30, 0, 0))
+        time.sleep(0.3)
+        cp.pixels.fill(0)
+        time.sleep(0.3)
 
 
 serial.timeout = 0  
@@ -128,6 +314,10 @@ buf = b""
 current = -1  
 lgesture = None  
 rgesture = None
+match = False
+solid_interval = 0
+clear_check = False
+last_state = (None, None)
 last = time.monotonic()  
 
 print(f"RAM free: {gc.mem_free()} bytes") 
@@ -150,25 +340,45 @@ while True:
                 if DEBUG == "line":
                     print(f"Left: {left} Right: {right}")
 
+                (last_l, _) = last_state
+                if match and last_l in CLEAR_ANIMATIONS:
+                    CLEAR_ANIMATIONS[last_l]()
+                    match = False
+                    solid_interval = 0
+                    clear_check = False
+               
+
                 if left is "None":
+                    if match: clear()
                     idle()
+                    match = False
                 # There is 1 hand
                 if right is "None":
+                    if match: clear()
                     cp.pixels.fill(ACTIONS[left])
+                    match = False
                 # There are 2 hands of the same gesture
-                elif left is right and left in ACTIONS:
+                elif left == right and left in ACTIONS:
+                    if match: clear()
                     cp.pixels.fill(ACTIONS[left])
+                    match = True
                 # There are 2 hands of different gestures
                 elif left in ACTIONS and right in ACTIONS:
+                    if match: clear()
                     for i in range(10):
                         if i < 5:
                             cp.pixels[i] = (ACTIONS[left])
                         else:
                             cp.pixels[i] = (ACTIONS[right])
+                    match = False
 
                 else:
                     cp.pixels.fill(OFF)
                     print(f"Unknown gesture: {left}")
+                solid_interval = True
+                clear_check = False
+                last_state = (left, right)
+                
 
 
 
@@ -179,8 +389,17 @@ while True:
                 #     ACTIONS[gesture_id][0]()
     now = time.monotonic()
 
-    if current not in (0,-1) and now - last >= INTERVAL:
+    if match and now - last >= INTERVAL:
+        # Show the color first, then the animation after a few seconds of holding the gesture
+        if solid_interval < 4:
+            solid_interval += 1
+            clear_check = True
+        else:   
+            if clear_check:
+                clear()
+                clear_check = False
+            SPECIAL_ANIMATIONS[left]()
         last = now
-        # ACTIONS[current][0]()
+        
 
     time.sleep(.001)
