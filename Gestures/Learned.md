@@ -31,3 +31,37 @@ CPX is green at the start, goes idle when the message has left is "None" (aka th
 elif left is right and left in ACTIONS:
 - only works if the strings of left and right is length of 10 or less for the cpx. So have to do ==
 - is checks if the object is the same, == checks that the values are the same
+
+
+12/23/26
+//import addition
+from adafruit_led_animation.animation.rainbowcomet import RainbowComet
+//declaring addition
+cp.pixels.auto_write = False
+// declaring the okay animation
+okay_comet = RainbowComet(cp.pixels, speed=0.05, tail_length=10, bounce=True)
+
+def okay():
+    okay_comet.animate()
+
+In the loop of animations
+
+    if match and now - last >= INTERVAL:
+        # Show the color first, then the animation after a few seconds of holding the gesture
+        if solid_interval < 4:
+            solid_interval += 1
+            clear_check = True
+        else:   
+            if clear_check:
+                clear()
+                clear_check = False
+            animation = SPECIAL_ANIMATIONS.get(left)
+            if animation:
+                animation()
+                cp.pixels.show()
+        last = now
+
+Had to add the adafruit_led_animation library to the cpx. 
+For the loading of the import animation  to work I had to manually set the cp.pixels.auto_write = False.
+The default value is true to that cp.pixels.fill(GREEN) would automatically update the cpx leds.
+With that value false, to update the leds you must run cp.pixels.show() after the cp.pixels.fill() for the leds to be updated

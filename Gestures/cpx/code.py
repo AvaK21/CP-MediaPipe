@@ -3,6 +3,12 @@ import usb_cdc
 from random import randint
 from adafruit_circuitplayground import cp
 import gc
+from adafruit_led_animation.animation.rainbowcomet import RainbowComet
+
+cp.pixels.auto_write = False
+# declaring the okay animation
+okay_comet = RainbowComet(cp.pixels, speed=0.05, tail_length=10, bounce=True)
+
 
 # options for debugging: "line"
 DEBUG = "line"
@@ -138,7 +144,7 @@ def thumbs_left():
         left, right = THUMBS_LEFT_GROUPS[thumb_left_count]
         cp.pixels[left] = OFF
         cp.pixels[right] = OFF  
-        if thumb_left_count is 0:
+        if thumb_left_count == 0:
             thumb_left_direction = 1  
         else:
             thumb_left_count -= 1
@@ -159,7 +165,7 @@ def thumbs_right():
         left, right = THUMBS_RIGHT_GROUPS[thumb_right_count]
         cp.pixels[left] = OFF
         cp.pixels[right] = OFF  
-        if thumb_right_count is 0:
+        if thumb_right_count == 0:
             thumb_right_direction = 1  
         else:
             thumb_right_count -= 1
@@ -188,6 +194,9 @@ def iron_man():
         iron_man_direction = 1
     cp.pixels.fill((0,0,iron_man_color))
 
+def okay():
+    okay_comet.animate()
+
 def clear():
     cp.pixels.fill(OFF)
 
@@ -200,7 +209,7 @@ SPECIAL_ANIMATIONS = {
     "Thumb Right": thumbs_right,
     "ILY": heart, # beating heart
     "Open Palm": iron_man, # beating blue (iron man)
-    "Okay": lambda: cp.pixels.fill(CREAM), # rainbow swirl
+    "Okay": okay, # rainbow swirl
     "Four": lambda: cp.pixels.fill(INDIGO), # top, left, right, bottom light up
     "Three": lambda: cp.pixels.fill(YELLOW), # three are lighted up
     "Puppet": lambda: cp.pixels.fill(MAGENTA), # open and close mouth (2 leds out on left side, the 2 again one one each side of the already off, the close mouth then repeat)
@@ -337,7 +346,7 @@ ACTIONS = {
 
 # Code Loop
 serial = usb_cdc.data
-if serial is None:
+if serial == None:
 
     while True:
         cp.pixels.fill((30, 0, 0))
@@ -360,7 +369,6 @@ last_state = (None, None)
 last = time.monotonic()  
 
 print(f"RAM free: {gc.mem_free()} bytes") 
-cp.pixels.fill(GREEN)
 
 while True:
 
@@ -382,17 +390,19 @@ while True:
                 (last_l, _) = last_state
                 if match and last_l in CLEAR_ANIMATIONS:
                     CLEAR_ANIMATIONS[last_l]()
+                    cp.pixels.show()
+
                     match = False
                     solid_interval = 0
                     clear_check = False
                
 
-                if left is "None":
+                if left == "None":
                     if match: clear()
                     idle()
                     match = False
                 # There is 1 hand
-                if right is "None":
+                if right == "None":
                     if match: clear()
                     cp.pixels.fill(ACTIONS[left])
                     match = False
@@ -414,6 +424,8 @@ while True:
                 else:
                     cp.pixels.fill(OFF)
                     print(f"Unknown gesture: {left}")
+                cp.pixels.show()
+
                 solid_interval = True
                 clear_check = False
                 last_state = (left, right)
@@ -437,7 +449,10 @@ while True:
             if clear_check:
                 clear()
                 clear_check = False
-            SPECIAL_ANIMATIONS[left]()
+            animation = SPECIAL_ANIMATIONS.get(left)
+            if animation:
+                animation()
+                cp.pixels.show()
         last = now
         
 
