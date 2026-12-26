@@ -73,6 +73,19 @@ IRON_MAN_STEP = 30
 iron_man_color = 0
 iron_man_direction = 1
 IRON_MAN_BRIGHTNESS = 0.2
+f_indecies = [0,2,5,7]
+three_indecies = [0,4,7]
+puppet_index = 0
+check_color = CYAN
+check_index = 0
+fist_brightness = DEFAULT_BRIGHTNESS
+fist_index = 0
+call_index = 0
+claw_index = 0
+gun_index = 0 
+GUN_BRIGHTNESS = 0.1
+FANCY_BRIGHTNESS = 0.2 
+ring_flag = True
 
 def idle():
     cp.pixels.fill(OFF)
@@ -197,6 +210,123 @@ def iron_man():
 def okay():
     okay_comet.animate()
 
+def four():
+    global f_indecies
+
+    for i, value in enumerate(f_indecies):
+        cp.pixels[value] = OFF
+        new_value = (value +1) % 10
+        f_indecies[i] = new_value
+        cp.pixels[new_value] = INDIGO
+
+def three():
+    global three_indecies
+
+    for i, value in enumerate(three_indecies):
+        cp.pixels[value] = OFF
+        new_value = (value + 1) % 10
+        three_indecies[i] = new_value
+        cp.pixels[new_value] = YELLOW
+
+def puppet():
+    global puppet_index
+    if puppet_index == 0:
+        cp.pixels.fill(MAGENTA)
+    elif puppet_index == 1:
+        cp.pixels[2] = OFF
+    elif puppet_index == 2:
+        cp.pixels[1] = OFF
+        cp.pixels[3] = OFF
+    elif puppet_index == 3:
+        # pause, so a do nothing line
+        puppet_index = puppet_index
+    elif puppet_index == 4:
+        cp.pixels[1] = MAGENTA
+        cp.pixels[3] = MAGENTA
+    puppet_index = (puppet_index + 1) % 5 
+
+def check():
+    global check_color, check_index
+    cp.pixels[check_index] = check_color
+    check_index = (check_index + 1) % 10
+    if check_index == 0:
+        check_color = CYAN if check_color == OFF else OFF
+
+def fist():
+    global fist_brightness, fist_index
+    if fist_index < 6:
+        for i in range(2):
+            roll = randint(0,9)
+            cp.pixels[roll] = RED
+        cp.pixels.brightness = fist_brightness + 0.02 
+    else:
+        clear_fist()
+    fist_index = (fist_index + 1) % 7
+
+def call():
+    global call_index
+    cp.pixels.fill(MINT)       
+    cp.pixels[call_index] = WHITE   
+    call_index = (call_index + 1) % 10
+
+def claw():
+    global claw_index
+    if claw_index ==0:
+        cp.pixels[2] = CANDLE
+        cp.pixels[4] = CANDLE
+        cp.pixels[5] = CANDLE
+        cp.pixels[7] = CANDLE
+    elif claw_index == 1:
+        cp.pixels[1] = CANDLE
+        cp.pixels[3] = CANDLE
+        cp.pixels[6] = CANDLE
+        cp.pixels[8] = CANDLE
+    elif claw_index == 3:
+        cp.pixels[1] = OFF
+        cp.pixels[3] = OFF
+        cp.pixels[6] = OFF
+        cp.pixels[8] = OFF
+    elif claw_index == 4:
+        cp.pixels[2] = OFF
+        cp.pixels[4] = OFF
+        cp.pixels[5] = OFF
+        cp.pixels[7] = OFF
+    claw_index = (claw_index + 1) % 6
+
+def gun():
+    global gun_index, GUN_BRIGHTNESS
+    if gun_index == 0:
+        cp.pixels.fill(LIME)
+        cp.pixels.brightness = DEFAULT_BRIGHTNESS
+    elif gun_index %2 == 1:
+        random_index = randint(0,9)
+        cp.pixels[random_index] = OFF
+        cp.pixels.brightness = GUN_BRIGHTNESS
+    else:
+        cp.pixels.brightness = DEFAULT_BRIGHTNESS
+    gun_index = (gun_index +1) % 20
+
+def fancy():
+    global FANCY_BRIGHTNESS
+    cp.pixels.brightness = FANCY_BRIGHTNESS
+    for i in range(10):
+        hue = randint(110,255)
+        cp.pixels[i] = (hue, 170, 0)  
+
+def ring():
+    global ring_flag
+    if ring_flag:
+        cp.pixels.fill(CREAM)
+        ring_flag = False
+    else:
+        r = randint(0,255)
+        g = randint(0,255)
+        b = randint(0,255)
+        cp.pixels[4] = (r,g,b)
+        cp.pixels[5] = (r,g,b)
+
+
+
 def clear():
     cp.pixels.fill(OFF)
 
@@ -210,20 +340,20 @@ SPECIAL_ANIMATIONS = {
     "ILY": heart, # beating heart
     "Open Palm": iron_man, # beating blue (iron man)
     "Okay": okay, # rainbow swirl
-    "Four": lambda: cp.pixels.fill(INDIGO), # top, left, right, bottom light up
-    "Three": lambda: cp.pixels.fill(YELLOW), # three are lighted up
-    "Puppet": lambda: cp.pixels.fill(MAGENTA), # open and close mouth (2 leds out on left side, the 2 again one one each side of the already off, the close mouth then repeat)
-    "Check": lambda: cp.pixels.fill(CYAN), # slowly fill up pixels in circle
-    "Fist": lambda: cp.pixels.fill(RED), # og idea of hulk in red
-    "Call": lambda: cp.pixels.fill(MINT), # spin a light in circle (captain america)
-    "Claw": lambda: cp.pixels.fill(CANDLE), # claw motion (wolverine)? top 4/5 pixel go out or like thanos animation
+    "Four": four, # top, left, right, bottom light up
+    "Three": three, # three are lighted up
+    "Puppet": puppet, # open and close mouth (2 leds out on left side, the 2 again one one each side of the already off, the close mouth then repeat)
+    "Check": check, # slowly fill up pixels in circle
+    "Fist": fist, # og idea of hulk in red
+    "Call": call, # spin a light in circle (captain america)
+    "Claw": claw, # claw motion (wolverine)? top 4/5 pixel go out or like thanos animation
     "Peace": lambda: cp.pixels.fill(PURPLE), # rainbow something
     "Hunger Games": lambda: cp.pixels.fill(ORANGE), # idk fill pixels in circle and then go over of them going out
-    "Gun": lambda: cp.pixels.fill(LIME), # flash light on and off
+    "Gun": gun, # flash light on and off
     "Star Trek": lambda: cp.pixels.fill(PEACH), # first 2 yellow, the next 2 white, repeat? slow move up
     "Rock n' Roll": lambda: cp.pixels.fill(GRAY), # pulse?
-    "Fancy": lambda: cp.pixels.fill(GOLD), # botton right, 2 bottom left, 3 bottom right 2 top left the only botton right and repeat (or like strange sparke)
-    "Ring": lambda: cp.pixels.fill(CREAM), # top 2 white, rest gold with pulse brightness
+    "Fancy": fancy, # botton right, 2 bottom left, 3 bottom right 2 top left the only botton right and repeat (or like strange sparke)
+    "Ring": ring, # top 2 white, rest gold with pulse brightness
     "You are so Kind": lambda: cp.pixels.fill(RED), # red and white or just red pulse
     "Pointing": lambda: cp.pixels.fill(WHITE), # top 3 and bottom 1 opposite side, turn off repeat in different circle, far away one first, then 2 outer, then inner
     "W": lambda: cp.pixels.fill(TEAL), # 2 center and 2 bottom, then 2 bottom off and 2 top on, 2 top off and repeat
@@ -273,18 +403,59 @@ def clear_iron_man():
     iron_man_direction = 1
     cp.pixels.fill(OFF)
 
+def clear_puppet():
+    global puppet_index
+    puppet_index = False
+    cp.pixels.fill(OFF)
+def clear_check():
+    global check_color, check_index
+    check_color = CYAN
+    check_index = 0
+    cp.pixels.fill(OFF)
+
+def clear_fist():
+    global fist_brightness, fist_index
+    fist_brightness = DEFAULT_BRIGHTNESS
+    fist_index = 0
+    cp.pixels.fill(OFF)
+
+def clear_call():
+    global call_index
+    call_index = 0
+    cp.pixels.fill(OFF)
+
+def clear_claw():
+    global claw_index
+    claw_index = 0
+    cp.pixels.fill(OFF)
+
+def clear_gun():
+    global gun_index
+    gun_index = 0
+    cp.pixels.brightness = DEFAULT_BRIGHTNESS
+    cp.pixels.fill(OFF)
+
+def clear_fancy():
+    cp.pixels.brightness = DEFAULT_BRIGHTNESS
+    cp.pixels.fill(OFF)
+
+def clear_ring():
+    global ring_flag
+    ring_flag = True
+    cp.pixels.fill(OFF)
+
 CLEAR_ANIMATIONS = {
     "Spiderman": clear_spiderman,
     "idle": clear,
-    "Fist": clear,
-    "Claw": clear,     
+    "Fist": clear_fist,
+    "Claw": clear_claw,     
     "Peace": clear,
     "Hunger Games": clear,
     "Open Palm": clear,
     "Three": clear,
-    "Gun": clear,
-    "Puppet": clear,
-    "Call": clear,
+    "Gun": clear_gun,
+    "Puppet": clear_puppet,
+    "Call": clear_call,
     "Okay": clear,
     "Star Trek": clear,
     "Rock n' Roll": clear,
@@ -293,13 +464,13 @@ CLEAR_ANIMATIONS = {
     "Thumb Down": clear_thumbs_down,
     "Thumb Left": clear_thumbs_left,
     "Thumb Right": clear_thumbs_right,
-    "Fancy": clear,
-    "Ring": clear,
+    "Fancy": clear_fancy,
+    "Ring": clear_ring,
     "You are so Kind": clear,
     "Pointing": clear,
     "W": clear,
     "Four": clear,
-    "Check": clear,
+    "Check": clear_check,
     "ILY": clear_heart,
     "unknown33": clear,
     "None": clear,
@@ -432,12 +603,6 @@ while True:
                 
 
 
-
-                # if  0 <= gesture_id <= 7 and gesture_id != current:
-                #     gc.collect()
-                #     ACTIONS[current][1]() 
-                #     current = gesture_id
-                #     ACTIONS[gesture_id][0]()
     now = time.monotonic()
 
     if match and now - last >= INTERVAL:
