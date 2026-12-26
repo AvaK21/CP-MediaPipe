@@ -4,11 +4,11 @@ from random import randint
 from adafruit_circuitplayground import cp
 import gc
 from adafruit_led_animation.animation.rainbowcomet import RainbowComet
-
+from adafruit_led_animation.animation.rainbow import Rainbow
 cp.pixels.auto_write = False
 # declaring the okay animation
 okay_comet = RainbowComet(cp.pixels, speed=0.05, tail_length=10, bounce=True)
-
+peace_rainbow = Rainbow(cp.pixels, speed=0.05, period=2)
 
 # options for debugging: "line"
 DEBUG = "line"
@@ -86,6 +86,15 @@ gun_index = 0
 GUN_BRIGHTNESS = 0.1
 FANCY_BRIGHTNESS = 0.2 
 ring_flag = True
+star_r, star_b, star_y = 3,6,0
+w_index = 0
+hunger_g_i = 0
+yask_i = 0
+pointing_i = 0
+rnr_i, rnr_color = 0, GRAY
+
+
+
 
 def idle():
     cp.pixels.fill(OFF)
@@ -325,12 +334,117 @@ def ring():
         cp.pixels[4] = (r,g,b)
         cp.pixels[5] = (r,g,b)
 
+def star_trek():
+    global star_r, star_b, star_y
+    cp.pixels[star_r] = RED
+    cp.pixels[star_b] = BLUE
+    cp.pixels[star_y] = YELLOW
+    star_r = (star_r + 1) % 10
+    star_b = (star_b + 1) % 10
+    star_y = (star_y + 1) % 10
 
+def w():
+    global w_index
+    if w_index == 0:
+        cp.pixels[2] = TEAL
+        cp.pixels[7] = TEAL
+    elif w_index == 1:
+        cp.pixels[0] = TEAL
+        cp.pixels[9] = TEAL  
+    elif w_index == 2:
+        cp.pixels[4] = TEAL
+        cp.pixels[5] = TEAL 
+    elif w_index == 3:
+        cp.pixels[2] = OFF
+        cp.pixels[7] = OFF    
+    elif w_index == 4:        
+        cp.pixels[0] = OFF
+        cp.pixels[9] = OFF  
+    elif w_index == 5:
+        cp.pixels[4] = OFF
+        cp.pixels[5] = OFF 
+    w_index = ( w_index + 1) % 6
+
+def hunger_games():
+    global hunger_g_i
+    if hunger_g_i == 0:
+        cp.pixels[9] = ORANGE  
+    elif hunger_g_i == 1:
+        cp.pixels[1] = ORANGE 
+    elif hunger_g_i == 2:
+        cp.pixels[7] = ORANGE
+    elif hunger_g_i == 3:
+        cp.pixels[3] = ORANGE
+    elif hunger_g_i == 4:
+        cp.pixels[5] = ORANGE
+    elif hunger_g_i == 5:
+        cp.pixels[4] = ORANGE
+    elif hunger_g_i == 6:
+        cp.pixels[6] = ORANGE
+    elif hunger_g_i == 7:
+        cp.pixels[2] = ORANGE
+    elif hunger_g_i == 8:
+        cp.pixels[8] = ORANGE
+    elif hunger_g_i == 9:
+        cp.pixels[0] = ORANGE
+    else:
+        cp.pixels.fill(OFF)
+    hunger_g_i = (hunger_g_i + 1) % 11
+
+def you_are_so_kind():
+    global yask_i
+    if yask_i == 0:
+        for i in [4,5,7,8,9,0,1,2]:
+            cp.pixels[i] = RED
+    elif yask_i == 1:
+        for i in [7,2]:
+            cp.pixels[i] = OFF
+    elif yask_i == 2:
+        for i in [8,1]:
+            cp.pixels[i] = OFF
+    elif yask_i == 2:
+        for i in [9,0]:
+            cp.pixels[i] = OFF
+    elif yask_i == 3:
+        for i in [9,0]:
+            cp.pixels[i] = RED
+    elif yask_i == 4:
+        for i in [6,3]:
+            cp.pixels[i] = RED  
+    elif yask_i == 6:
+        for i in [6,3]:
+            cp.pixels[i] = OFF                     
+    elif yask_i == 7:
+        for i in [8,1]:
+            cp.pixels[i] = RED
+    elif yask_i == 8:
+        for i in [7,2]:
+            cp.pixels[i] = RED
+    yask_i = (yask_i + 1) % 9
+
+def pointing():
+    global pointing_i
+    cp.pixels[pointing_i] = OFF
+    cp.pixels[(pointing_i +5) % 10] = OFF
+    pointing_i = (pointing_i + 1) % 10
+    cp.pixels[pointing_i] = WHITE
+    cp.pixels[(pointing_i +5) % 10] = WHITE
+
+def rock_n_roll():
+    global rnr_i, rnr_color
+    cp.pixels[rnr_i] = rnr_color
+    cp.pixels[(rnr_i +5) % 10] = rnr_color
+    rnr_i = (rnr_i + 1) % 10
+    if rnr_i in  [0,5]:
+        rnr_color = RED if rnr_color == GRAY else GRAY
+
+def peace():
+    peace_rainbow.animate()
 
 def clear():
     cp.pixels.fill(OFF)
 
-
+# The animation comments are perlim
 SPECIAL_ANIMATIONS = {
     "Spiderman": spiderman,
     "Thumb Up": thumbs_up, # pixels do thor motion in direction
@@ -347,16 +461,16 @@ SPECIAL_ANIMATIONS = {
     "Fist": fist, # og idea of hulk in red
     "Call": call, # spin a light in circle (captain america)
     "Claw": claw, # claw motion (wolverine)? top 4/5 pixel go out or like thanos animation
-    "Peace": lambda: cp.pixels.fill(PURPLE), # rainbow something
-    "Hunger Games": lambda: cp.pixels.fill(ORANGE), # idk fill pixels in circle and then go over of them going out
+    "Peace": peace, # rainbow something
+    "Hunger Games": hunger_games, # idk fill pixels in circle and then go over of them going out
     "Gun": gun, # flash light on and off
-    "Star Trek": lambda: cp.pixels.fill(PEACH), # first 2 yellow, the next 2 white, repeat? slow move up
-    "Rock n' Roll": lambda: cp.pixels.fill(GRAY), # pulse?
+    "Star Trek": star_trek, # first 2 yellow, the next 2 white, repeat? slow move up
+    "Rock n' Roll": rock_n_roll, # pulse?
     "Fancy": fancy, # botton right, 2 bottom left, 3 bottom right 2 top left the only botton right and repeat (or like strange sparke)
     "Ring": ring, # top 2 white, rest gold with pulse brightness
-    "You are so Kind": lambda: cp.pixels.fill(RED), # red and white or just red pulse
-    "Pointing": lambda: cp.pixels.fill(WHITE), # top 3 and bottom 1 opposite side, turn off repeat in different circle, far away one first, then 2 outer, then inner
-    "W": lambda: cp.pixels.fill(TEAL), # 2 center and 2 bottom, then 2 bottom off and 2 top on, 2 top off and repeat
+    "You are so Kind": you_are_so_kind, # red and white or just red pulse
+    "Pointing": pointing, # top 3 and bottom 1 opposite side, turn off repeat in different circle, far away one first, then 2 outer, then inner
+    "W": w, # 2 center and 2 bottom, then 2 bottom off and 2 top on, 2 top off and repeat
     
 }
 
@@ -444,21 +558,51 @@ def clear_ring():
     ring_flag = True
     cp.pixels.fill(OFF)
 
+def clear_star_trek():
+    global star_r, star_b, star_y
+    star_r, star_b, star_y = 3,6,0
+    cp.pixels.fill(OFF)
+
+def clear_w():
+    global w_index 
+    w_index = 0 
+    cp.pixels.fill(OFF)
+
+def clear_hunger_games():
+    global hunger_g_i
+    hunger_g_i = 0 
+    cp.pixels.fill(OFF)
+
+def clear_you_are_so_kind():
+    global yask_i
+    yask_i = 0
+    cp.pixels.fill(OFF)
+
+def clear_pointing():
+    global pointing_i
+    pointing_i = 0
+    cp.pixels.fill(OFF)
+
+def clear_rnr():
+    global rnr_i, rnr_color
+    rnr_i, rnr_color = 0, GRAY
+    cp.pixels.fill(OFF)
+
 CLEAR_ANIMATIONS = {
     "Spiderman": clear_spiderman,
     "idle": clear,
     "Fist": clear_fist,
     "Claw": clear_claw,     
     "Peace": clear,
-    "Hunger Games": clear,
+    "Hunger Games": clear_hunger_games,
     "Open Palm": clear,
     "Three": clear,
     "Gun": clear_gun,
     "Puppet": clear_puppet,
     "Call": clear_call,
     "Okay": clear,
-    "Star Trek": clear,
-    "Rock n' Roll": clear,
+    "Star Trek": clear_star_trek,
+    "Rock n' Roll": clear_rnr,
     "Thumb Unknown": clear,
     "Thumb Up": clear_thumbs_up,
     "Thumb Down": clear_thumbs_down,
@@ -466,9 +610,9 @@ CLEAR_ANIMATIONS = {
     "Thumb Right": clear_thumbs_right,
     "Fancy": clear_fancy,
     "Ring": clear_ring,
-    "You are so Kind": clear,
-    "Pointing": clear,
-    "W": clear,
+    "You are so Kind": clear_you_are_so_kind,
+    "Pointing": clear_pointing,
+    "W": clear_w,
     "Four": clear,
     "Check": clear_check,
     "ILY": clear_heart,
