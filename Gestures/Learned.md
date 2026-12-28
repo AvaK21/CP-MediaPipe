@@ -115,4 +115,17 @@ I have created several animations and fixed some issues. the animations and wrot
 | Create animation library objects once, then call `.animate()` repeatedly | Recreating them resets their position and timing |
 | Keep animation `speed` shorter than `INTERVAL` | Equal values can skip frames |
 | Restore `cp.pixels.brightness` in the clear function | Otherwise it carries over to the next gesture |
- 
+
+
+When I added the files for the pc in this repository and tested it the font of the openCV was off. I checked the versions of numpy, openCV, and mediapipe of the two repos and the configurations where different. 
+```
+  python -c "import sys, cv2, numpy, mediapipe; print(sys.executable); print('cv2', cv2.__version__); print('numpy', numpy.__version__); print('mediapipe', mediapipe.__version__)"
+```
+Then I changed those librarys to the version of the mediapipe repo that I used to tune my project
+```
+python -m pip install "mediapipe==1.0.1" "opencv-contrib-python>=5,<6" "numpy==2.4.6"  
+python -m pip install "opencv-contrib-python==5.0.0.*"    
+```
+Then when I ran the project again, the font looked how I expected on the screen from openCV!
+
+The last I will do is comment out the function calls for drawing debug functions like the drawing the angles and skeleton.
