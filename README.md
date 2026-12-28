@@ -10,6 +10,7 @@ Models: gesture_recognizer.task and hand_landmarker.task from Google's MediaPipe
 | 1 | Solid | CPX & CPB | gesture_recognizer.task | Hello world of Computer Vision with MediaPipe |
 | 2 | Heros | CPX & CPB | gestue_recognizer.task | Add low cost RAM animations and customization with PILLOW |
 | 3 | Count-Fingers | CPX & CPB | hand_landmarker.task | Counts the amount of extended fingers |
+| 4 | Gestures | CPB | hand_landmarker.task | Detects over 20 custom made gestures: If two hands are doing the same gesture, custom animation |
 
 ### Selected Project Result
 
@@ -32,9 +33,15 @@ Models: gesture_recognizer.task and hand_landmarker.task from Google's MediaPipe
 <td><img src="Count-Fingers/media/thumbs_out.png" width="350"/><br>Two: Thumbs pointing outwards</td>
 <td><img src="Count-Fingers/media/five_2.png" width="350"/><br>Five: All extended fingers on one of two hands in the frame</td>
 </tr>
+<tr>
+  <td>Gestures</td>
+  <td>placeholder</td>
+  <td>placeholder</td>
+  <td>placeholder</td>
+</tr>
 </table>
 
-> These are some of the results of each poject. Either pictures or a video is avaiable on each project's LEARNED.md
+> These are some of the results of each poject. Either pictures or a video is available on each project's LEARNED.md
 
 ## Why This Project
 This repo exists for me to learn by building and not tutorial-following alone. Each project goes towards an end goal: a wearable, BLE-connected, computer-vision driven, microcontroller. 
@@ -64,7 +71,7 @@ Each Project will be to further my knowledge and get closer to the end goal
 *END GOALS:* 
 - Use BLE to have the microcontroller communicate with PC for computer vision projects with MediaPipe.
 - Use BLE to have an app change the state of the microcontroller
-- Mount electronics on a T-shirt with detachab;e connection, so the shirt stays washable 
+- Mount electronics on a T-shirt with detachable connection, so the shirt stays washable 
 
 ## Hardware: CPX vs CPB
 
