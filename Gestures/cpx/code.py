@@ -58,8 +58,6 @@ thumb_left_count = 0
 thumb_right_direction = 1
 thumb_right_count = 0
 
-thumbs_up   = ([[9, 0], [8, 1], [7, 2], [6, 3], [5, 4]], GREEN)   # outer → inner
-thumbs_down = ([[4, 5], [3, 6], [2, 7], [1, 8], [0, 9]], RED)     # inner → outer
 THUMBS_LEFT_GROUPS = [[7,7], [8,6],[9,5],[0,4],[1,3],[2,2]]
 THUMBS_RIGHT_GROUPS = [[2,2],[1,3],[0,4],[9,5],[8,6],[7,7]]
 THUMB_LEFT_COLOR = BLUE
@@ -267,10 +265,12 @@ def fist():
         for i in range(2):
             roll = randint(0,9)
             cp.pixels[roll] = RED
-        cp.pixels.brightness = fist_brightness + 0.02 
+        fist_brightness += 0.06
+        cp.pixels.brightness = fist_brightness 
+        fist_index += 1
     else:
         clear_fist()
-    fist_index = (fist_index + 1) % 7
+
 
 def call():
     global call_index
@@ -402,9 +402,6 @@ def you_are_so_kind():
     elif yask_i == 2:
         for i in [8,1]:
             cp.pixels[i] = OFF
-    elif yask_i == 2:
-        for i in [9,0]:
-            cp.pixels[i] = OFF
     elif yask_i == 3:
         for i in [9,0]:
             cp.pixels[i] = RED
@@ -519,7 +516,7 @@ def clear_iron_man():
 
 def clear_puppet():
     global puppet_index
-    puppet_index = False
+    puppet_index = 0
     cp.pixels.fill(OFF)
 def clear_check():
     global check_color, check_index
@@ -531,6 +528,7 @@ def clear_fist():
     global fist_brightness, fist_index
     fist_brightness = DEFAULT_BRIGHTNESS
     fist_index = 0
+    cp.pixels.brightness = DEFAULT_BRIGHTNESS
     cp.pixels.fill(OFF)
 
 def clear_call():
@@ -595,7 +593,7 @@ CLEAR_ANIMATIONS = {
     "Claw": clear_claw,     
     "Peace": clear,
     "Hunger Games": clear_hunger_games,
-    "Open Palm": clear,
+    "Open Palm": clear_iron_man,
     "Three": clear,
     "Gun": clear_gun,
     "Puppet": clear_puppet,
@@ -665,8 +663,10 @@ if serial == None:
 
     while True:
         cp.pixels.fill((30, 0, 0))
+        cp.pixels.show()
         time.sleep(0.3)
         cp.pixels.fill(0)
+        cp.pixels.show()
         time.sleep(0.3)
 
 
@@ -717,7 +717,7 @@ while True:
                     idle()
                     match = False
                 # There is 1 hand
-                if right == "None":
+                if right == "None" and left in ACTIONS:
                     if match: clear()
                     cp.pixels.fill(ACTIONS[left])
                     match = False

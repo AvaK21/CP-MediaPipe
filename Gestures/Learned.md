@@ -65,3 +65,54 @@ Had to add the adafruit_led_animation library to the cpx.
 For the loading of the import animation  to work I had to manually set the cp.pixels.auto_write = False.
 The default value is true to that cp.pixels.fill(GREEN) would automatically update the cpx leds.
 With that value false, to update the leds you must run cp.pixels.show() after the cp.pixels.fill() for the leds to be updated
+
+12/28
+I have created several animations and fixed some issues. the animations and wrote most of the code. Claude helped with troubleshooting 
+
+# Bugs and Fixes: `code.py` (CircuitPython board side)
+ 
+## Crashes
+ 
+| Problem | Cause | Fix |
+|---|---|---|
+| `ValueError: NEOPIXEL in use` at startup | Importing `cp` already claims the NeoPixel pin; `neopixel.NeoPixel(board.NEOPIXEL, ...)` claimed it again | Removed `board`, `neopixel`, and the second pixel object; everything uses `cp.pixels` |
+| `KeyError` on an unknown one-hand gesture | `ACTIONS[left]` was used without checking the key | `if right == "None" and left in ACTIONS:` |
+| `KeyError` on a two-hand gesture with no animation, such as `Thumb Unknown` | The gesture has a color but no entry in `SPECIAL_ANIMATIONS` | `animation = SPECIAL_ANIMATIONS.get(left)`, then run it only if it exists |
+ 
+## Display
+ 
+| Problem | Cause | Fix |
+|---|---|---|
+| One-hand and mixed gestures stopped showing | Creating a `RainbowComet` sets `auto_write = False` on `cp.pixels`, so changes stay in RAM | Set `cp.pixels.auto_write = False` once at the top; call `cp.pixels.show()` after gesture handling |
+| Red USB error blink did not show | No `show()` after the `fill` calls | Added `cp.pixels.show()` after each `fill` in the error loop |
+ 
+## Animations
+ 
+| Gesture | Problem | Cause | Fix |
+|---|---|---|---|
+| Okay | Animation never played | A new `RainbowComet` was created on every call and never drawn | Create `okay_comet` once at the top; call `okay_comet.animate()` in `okay()` |
+| Okay, Peace | Risk of skipped frames | `speed=0.2` matched `INTERVAL = 0.20` | `speed=0.05` |
+| Fist | Brightness never ramped up | `fist_brightness + 0.02` was never saved | `fist_brightness += 0.06` |
+| Fist | Later cycles were one step short | The index increased right after `clear_fist()` reset it | Moved `fist_index += 1` inside the `if` block |
+| Fist | Brightness carried over to the next gesture | `clear_fist()` reset the variable but not the LEDs | `cp.pixels.brightness = DEFAULT_BRIGHTNESS` in `clear_fist()` |
+| You are so Kind | One step could never run | `yask_i == 2` appeared twice | Removed the duplicate branch and kept the existing timing |
+| Open Palm | Pulse did not restart from the beginning | `CLEAR_ANIMATIONS` used `clear`, which does not reset its state | Mapped `"Open Palm"` to `clear_iron_man` |
+ 
+## Cleanup
+ 
+| Change | Reason |
+|---|---|
+| Replaced `is` with `==` for `"None"` and `0` | `is` checks identity, not equality |
+| `clear_puppet()` resets `puppet_index` to `0` instead of `False` | It is a step counter, not a flag |
+| Deleted the `thumbs_up` and `thumbs_down` tuples | The functions with the same names overwrote them |
+ 
+## Rules to remember
+ 
+| Rule | Why |
+|---|---|
+| Use `cp.pixels` everywhere | A pin can have only one owner |
+| Call `cp.pixels.show()` after drawing | Nothing appears without it when `auto_write = False` |
+| Create animation library objects once, then call `.animate()` repeatedly | Recreating them resets their position and timing |
+| Keep animation `speed` shorter than `INTERVAL` | Equal values can skip frames |
+| Restore `cp.pixels.brightness` in the clear function | Otherwise it carries over to the next gesture |
+ 
