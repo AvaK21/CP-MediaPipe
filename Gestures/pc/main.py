@@ -13,7 +13,7 @@ from gestures import HandAnalyzer
 
 BASE_PATH = os.path.dirname(os.path.abspath(__file__))
 MODEL_PATH = os.path.join(BASE_PATH,"..","..","Models", "hand_landmarker.task")
-CPX_PORT = "COM3"  # Change this to your CPX data channel port, or None to auto-detect.
+CPX_PORT = "COM3"  # Change this to your CPX data channel port, or None
 MAX_FAILED_READS = 30  # consecutive failed camera reads before exiting
 BAUD = 115200  # ignored by USB CDC, required by pyserial
 DEBOUNCE_FRAMES = 5  # consecutive frames required before accepting a gesture

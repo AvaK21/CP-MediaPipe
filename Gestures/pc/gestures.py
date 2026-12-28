@@ -508,8 +508,8 @@ class HandAnalyzer:
                 handed = handed[0]  # Get the handedness for the current hand (out of the category list)
                 hand_label = flip_hand_name(handed.display_name)  # Flip the handedness name if needed
                 hand_score = handed.score
-                self._draw_landmarks(frame, hand_landmark, hand_label, hand_score)
-                self._draw_angles(frame, hand_landmark, JOINT_LIST)
+                #self._draw_landmarks(frame, hand_landmark, hand_label, hand_score)
+                #self._draw_angles(frame, hand_landmark, JOINT_LIST)
                 wrist_x = self._x_wrist(hand_landmark)
                 finger_positions = self._digit_position(hand_landmark, hand_label)
                 self._draw_finger_positions(frame, hand_landmark, finger_positions, hand_label)
