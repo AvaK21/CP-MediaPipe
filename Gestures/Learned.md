@@ -117,7 +117,7 @@ I have created several animations and fixed some issues. the animations and wrot
 | Restore `cp.pixels.brightness` in the clear function | Otherwise it carries over to the next gesture |
 
 
-When I added the files for the pc in this repository and tested it the font of the openCV was off. I checked the versions of numpy, openCV, and mediapipe of the two repos and the configurations where different. 
+## When I added the files for the pc in this repository and tested it the font of the openCV was off. I checked the versions of numpy, openCV, and mediapipe of the two repos and the configurations where different. 
 ```
   python -c "import sys, cv2, numpy, mediapipe; print(sys.executable); print('cv2', cv2.__version__); print('numpy', numpy.__version__); print('mediapipe', mediapipe.__version__)"
 ```
@@ -129,3 +129,6 @@ python -m pip install "opencv-contrib-python==5.0.0.*"
 Then when I ran the project again, the font looked how I expected on the screen from openCV!
 
 The last I will do is comment out the function calls for drawing debug functions like the drawing the angles and skeleton.
+
+## Last Note: 
+This project took me about 4 months. It was long, difficult at times, and a project idea I had for a long time. The most difficult partswere  the data follow of detecting gesture and changing the data follow from just extended y/n to extended, closed, curled for index, middle, ring, pinky fingers and extended, near, closed for thumb!
