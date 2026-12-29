@@ -3,28 +3,28 @@ Gestures: Open palm vs. Star Trek salute? Same fingers extended… so how does a
 
 
 <table>
-<th>
-<td>Gestures</td>
-</th>
 <tr>
-<td><img src="Gestures\media\peace.png" width="350"/><br>Peace</td>
-<td><img src="Gestures\media\ILY.png" width="350"/><br>I Love You</td>
-<td><img src="Gestures\media\star_trek.png" width="350"/><br>Star Trek </td>
+<th colspan="3">Gestures</th>
 </tr>
 <tr>
-<td><img src="Gestures\media\open_palm.png" width="350"/><br>Open Palm</td>
-<td><img src="Gestures\media\call.png" width="350"/><br>Call</td>
-<td><img src="Gestures\media\puppet.png" width="350"/><br>Puppet </td>
+<td><img src="Gestures/media/peace.png" width="350"/><br>Peace</td>
+<td><img src="Gestures/media/ILY.png" width="350"/><br>I Love You</td>
+<td><img src="Gestures/media/star_trek.png" width="350"/><br>Star Trek </td>
 </tr>
 <tr>
-<td><img src="Gestures\media\2_dif\up_down.png" width="350"/><br>Thumb Up, Thumb Down</td>
-<td><img src="Gestures\media\2_dif\three_left.png" width="350"/><br>Three, Thumb Left</td>
-<td><img src="Gestures\media\2_dif\ily_check.png" width="350"/><br>I Love You, Check </td>
+<td><img src="Gestures/media/open_palm.png" width="350"/><br>Open Palm</td>
+<td><img src="Gestures/media/call.png" width="350"/><br>Call</td>
+<td><img src="Gestures/media/puppet.png" width="350"/><br>Puppet </td>
 </tr>
 <tr>
-<td><img src="Gestures\media\2_same\okay.png" width="350"/><br>Okay (x2)</td>
-<td><img src="Gestures\media\2_same\rnr.png" width="350"/><br>Rock 'n Roll (x2)</td>
-<td><img src="Gestures\media\2_dif\ily_check.png" width="350"/><br>Fist (x2) </td>
+<td><img src="Gestures/media/2_dif/up_down.png" width="350"/><br>Thumb Up, Thumb Down</td>
+<td><img src="Gestures/media/2_dif/three_left.png" width="350"/><br>Three, Thumb Left</td>
+<td><img src="Gestures/media/2_dif/ily_check.png" width="350"/><br>I Love You, Check </td>
+</tr>
+<tr>
+<td><img src="Gestures/media/2_same/okay.png" width="350"/><br>Okay (x2)</td>
+<td><img src="Gestures/media/2_same/rnr.png" width="350"/><br>Rock 'n Roll (x2)</td>
+<td><img src="Gestures/media/2_same/fist.png" width="350"/><br>Fist (x2) </td>
 </tr>
 </table>
 
