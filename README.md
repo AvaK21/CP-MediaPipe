@@ -35,11 +35,12 @@ Models: gesture_recognizer.task and hand_landmarker.task from Google's MediaPipe
 </tr>
 <tr>
   <td>Gestures</td>
-  <td>placeholder</td>
-  <td>placeholder</td>
-  <td>placeholder</td>
+  <td><img src="Gestures\media\claw.png" width="350"/><br>Claw</td>
+<td><img src="Gestures\media\2_same\okay.png" width="350"/><br>Okay (same gesture on 2 hands)</td>
+<td><img src="Gestures\media\2_dif\up_rnr.png" width="350"/><br>Thumbs Up & Rock 'n Roll</td>
 </tr>
 </table>
+
 
 > These are some of the results of each poject. Either pictures or a video is available on each project's LEARNED.md
 
