@@ -1,4 +1,84 @@
 # Gesture Project
+Gestures: Open palm vs. Star Trek salute? Same fingers extended… so how does a program differentiate between them? 
+
+
+<table>
+<th>
+<td>Gestures</td>
+</th>
+<tr>
+<td><img src="Gestures\media\peace.png" width="350"/><br>Peace</td>
+<td><img src="Gestures\media\ILY.png" width="350"/><br>I Love You</td>
+<td><img src="Gestures\media\star_trek.png" width="350"/><br>Star Trek </td>
+</tr>
+<tr>
+<td><img src="Gestures\media\open_palm.png" width="350"/><br>Open Palm</td>
+<td><img src="Gestures\media\call.png" width="350"/><br>Call</td>
+<td><img src="Gestures\media\puppet.png" width="350"/><br>Puppet </td>
+</tr>
+<tr>
+<td><img src="Gestures\media\2_dif\up_down.png" width="350"/><br>Thumb Up, Thumb Down</td>
+<td><img src="Gestures\media\2_dif\three_left.png" width="350"/><br>Three, Thumb Left</td>
+<td><img src="Gestures\media\2_dif\ily_check.png" width="350"/><br>I Love You, Check </td>
+</tr>
+<tr>
+<td><img src="Gestures\media\2_same\okay.png" width="350"/><br>Okay (x2)</td>
+<td><img src="Gestures\media\2_same\rnr.png" width="350"/><br>Rock 'n Roll (x2)</td>
+<td><img src="Gestures\media\2_dif\ily_check.png" width="350"/><br>Fist (x2) </td>
+</tr>
+</table>
+
+List of the main gestures
+1. Fist
+2. Claw
+3. Peace 
+4. Hunger Games
+5. Open Palm
+6. Three
+7. Gun
+8. Puppet
+9. Call
+10. Okay
+11. Star Trek
+12. Spiderman
+13. Rock 'n Roll
+14. Thumb Up
+15. Thumb Left
+16. Thumb Right
+17. Thumb Down
+18. Fancy
+19. Ring
+20. You are so Kind
+21. Pointing
+22. W
+23. Four
+24. Check
+25. ILY
+
+> Most of the gestures have images in the Gestures/media folder
+
+
+## WHY
+Google’s MediaPipe Gesture Recognizer comes with 7 gestures. I wanted a program to detect more, so I made one that detects 20+ using MediaPipe’s Hand Landmark model, which tracks 21 points per hand.
+
+## Comments
+My first version stored each finger as 1 (extended) or 0 (not extended) and looked up the pattern in a dictionary. However, curled and closed fingers got the same value, which limited how many gestures I could represent.
+So I added more finger states:
+Index, middle, ring, pinky: extended, curled, or closed
+Thumb: extended, near, or closed
+
+Some gestures still have the same finger position patterns, such as:
+🖖 Open palm and Star Trek
+👍 Thumbs up, down, left, and right
+Those go through an additional function to tell them apart.
+
+The final gesture is debounced and sent over serial to an Adafruit Circuit Playground Bluefruit:
+🖐 One hand: LEDs light up in that gesture's color
+🙌 Two different gestures: LEDs split to show both colors
+✨ Two matching gestures: that gesture's animation plays 
+
+
+
 
 ## How to use
 
