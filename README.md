@@ -149,7 +149,25 @@ pip install -r requirements.txt
 
 `requirements.txt`:
 
+#### requirements.txt
 ```
+# Tested with Python 3.11.6 (so there is no conflict with MediaPipe)
+# Tested with ARM64
+
+# Serial communication with the Circuit Playground board
+pyserial==3.5
+
+# Hand landmark detection
+mediapipe==1.0.1
+
+# Camera input and display. Do not also install opencv-python.
+opencv-contrib-python==5.0.0.93
+
+numpy==2.4.6
+```
+> This is not the original requirement.txt, this is used starting at Gesture project. Not tested with previous projects, however should work. The old requirements.txt is below, just in case.
+#### OLD Requirements
+``` OLD - Nolonger used after the Gestures Project
 # Serial communication support
 pyserial==3.5
 # MediaPipe needs x64 architecture
@@ -166,6 +184,8 @@ sounddevice, etc.) automatically — no action needed.
 ### 5. Download the MediaPipe models files in Models/
 
 If not included in repository, download the .task used in the project ex: gesture_recognizer.task
+
+Put the tasks in a folder called Models
 
 Can find it at
 [Gesture Recognizer](https://colab.research.google.com/github/googlesamples/mediapipe/blob/main/examples/gesture_recognizer/python/gesture_recognizer.ipynb#scrollTo=OMjuVQiDYJKF) 
