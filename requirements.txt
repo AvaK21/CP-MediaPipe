@@ -1,9 +1,13 @@
+# Tested with Python 3.11.6 (so there is no conflict with MediaPipe)
+# Tested with ARM64
 
-# Serial communication support
+# Serial communication with the Circuit Playground board
 pyserial==3.5
-# MediaPipe Needs x64 archtitecture
-# Using 3.11.6 version of python to avoid issues with MediaPipe
-mediapipe==0.10.32
-opencv-python==4.13.0.92
-opencv-contrib-python==4.13.0.92
-numpy==2.4.3
+
+# Hand landmark detection
+mediapipe==1.0.1
+
+# Camera input and display. Do not also install opencv-python.
+opencv-contrib-python==5.0.0.93
+
+numpy==2.4.6
