@@ -255,3 +255,15 @@ The first few projects are in a seperate GitHub as well, when only gesture_recog
 - CircuitPython `usb_cdc` reference: https://docs.circuitpython.org/en/latest/shared-bindings/usb_cdc/index.html
 - Adafruit Circuit Playground Express guide: https://learn.adafruit.com/adafruit-circuit-playground-express
 - Adafruit Circuit Playground Bluefruit: https://learn.adafruit.com/adafruit-circuit-playground-bluefruit/overview
+
+
+## License
+The code in this project is licensed under the MIT License. See [LICENSE](LICENSE).
+
+### Third-party software
+These components keep their own licenses:
+- MediaPipe (Google): Apache-2.0
+- MediaPipe hand landmarker model (Google): Apache-2.0. Downloaded separately
+  (see setup); earlier commits may include a copy. See
+  [license](third_party/LICENSE-APACHE-2.0.txt).
+- Adafruit CircuitPython libraries: MIT
