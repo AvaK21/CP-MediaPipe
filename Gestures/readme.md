@@ -3,28 +3,28 @@ Gestures: Open palm vs. Star Trek salute? Same fingers extended… so how does a
 
 
 <table>
-<th>
-<td>Gestures</td>
-</th>
 <tr>
-<td><img src="Gestures\media\peace.png" width="350"/><br>Peace</td>
-<td><img src="Gestures\media\ILY.png" width="350"/><br>I Love You</td>
-<td><img src="Gestures\media\star_trek.png" width="350"/><br>Star Trek </td>
+<th colspan="3">Gestures</th>
 </tr>
 <tr>
-<td><img src="Gestures\media\open_palm.png" width="350"/><br>Open Palm</td>
-<td><img src="Gestures\media\call.png" width="350"/><br>Call</td>
-<td><img src="Gestures\media\puppet.png" width="350"/><br>Puppet </td>
+<td><img src="media/peace.png" width="350"/><br>Peace</td>
+<td><img src="media/ILY.png" width="350"/><br>I Love You</td>
+<td><img src="media/star_trek.png" width="350"/><br>Star Trek </td>
 </tr>
 <tr>
-<td><img src="Gestures\media\2_dif\up_down.png" width="350"/><br>Thumb Up, Thumb Down</td>
-<td><img src="Gestures\media\2_dif\three_left.png" width="350"/><br>Three, Thumb Left</td>
-<td><img src="Gestures\media\2_dif\ily_check.png" width="350"/><br>I Love You, Check </td>
+<td><img src="media/open_palm.png" width="350"/><br>Open Palm</td>
+<td><img src="media/call.png" width="350"/><br>Call</td>
+<td><img src="media/puppet.png" width="350"/><br>Puppet </td>
 </tr>
 <tr>
-<td><img src="Gestures\media\2_same\okay.png" width="350"/><br>Okay (x2)</td>
-<td><img src="Gestures\media\2_same\rnr.png" width="350"/><br>Rock 'n Roll (x2)</td>
-<td><img src="Gestures\media\2_dif\ily_check.png" width="350"/><br>Fist (x2) </td>
+<td><img src="media/2_dif/up_down.png" width="350"/><br>Thumb Up, Thumb Down</td>
+<td><img src="media/2_dif/three_left.png" width="350"/><br>Three, Thumb Left</td>
+<td><img src="media/2_dif/ily_check.png" width="350"/><br>I Love You, Check </td>
+</tr>
+<tr>
+<td><img src="media/2_same/okay.png" width="350"/><br>Okay (x2)</td>
+<td><img src="media/2_same/rnr.png" width="350"/><br>Rock 'n Roll (x2)</td>
+<td><img src="media/2_same/fist.png" width="350"/><br>Fist (x2) </td>
 </tr>
 </table>
 
@@ -68,14 +68,14 @@ Index, middle, ring, pinky: extended, curled, or closed
 Thumb: extended, near, or closed
 
 Some gestures still have the same finger position patterns, such as:
-🖖 Open palm and Star Trek
-👍 Thumbs up, down, left, and right
+- 🖖 Open palm and Star Trek
+- 👍 Thumbs up, down, left, and right
 Those go through an additional function to tell them apart.
 
 The final gesture is debounced and sent over serial to an Adafruit Circuit Playground Bluefruit:
-🖐 One hand: LEDs light up in that gesture's color
-🙌 Two different gestures: LEDs split to show both colors
-✨ Two matching gestures: that gesture's animation plays 
+- 🖐 One hand: LEDs light up in that gesture's color
+- 🙌 Two different gestures: LEDs split to show both colors
+- ✨ Two matching gestures: that gesture's animation plays 
 
 
 
@@ -106,6 +106,7 @@ CPX_PORT = "COM3"  # Change this to your CPX data channel port, or None
 play the Gestures/pc/main.py file
 
 (The debug skeleton, finger positions, and angle draw is commented out, can uncomment to show on the screen)
+
 
 ## Dataflow
 
