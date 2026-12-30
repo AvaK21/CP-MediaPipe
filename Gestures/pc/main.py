@@ -1,6 +1,6 @@
-"""Counts Extended Fingers with OpenCV and MediaPipe Hand Tracking.
+"""CGestures with OpenCV and MediaPipe Hand Tracking.
 Max of 2 hands on MediaPipe Hand Tracking. 
-Sends value to CPX via USB CDC serial data channel after passing the debugger and if the value has changed.
+Sends the gesture(s) to CPX via USB CDC serial data channel after passing the debugger and if the gesture(s) has changed.
 
 """
 

@@ -106,3 +106,32 @@ CPX_PORT = "COM3"  # Change this to your CPX data channel port, or None
 play the Gestures/pc/main.py file
 
 (The debug skeleton, finger positions, and angle draw is commented out, can uncomment to show on the screen)
+
+## Dataflow
+
+**PC**
+
+1. Capture: read a camera frame and mirror it.
+2. Detect: send it to MediaPipe asynchronously. A callback stores the latest result.
+
+3. Finger states:
+- **Index, Middle, Ring, Pinky:**
+    - Closed: the tip is near the palm center, or closer to the wrist than to its own knuckle.
+    - Extended: the tip reaches far enough from the knuckle, and both joints are at least 165°.
+    - Curled: else.
+
+- **Thumb:**
+    - Extended: Tip is on outside of the hand, and not near the index knuckle.
+    - Near: Tip **is** near the index knuckle, **OR** Tip is on the outside and the middle joint is near the index knuckle.
+    - Closed: Tip has crossed over to the palm side and **isn't** near the index knuckle.
+
+4. Lookup: try the exact pattern (NCCCC), then a simplified one (tffff).
+5. Lookalikes: if the match is a function, it decides using angles, distances, or direction.
+6. Slots: sort hands left to right by wrist position.
+7. Debounce: each slot must hold for 5 loops in a row.
+8. Send: write left_right\n, only when the state changes.
+
+**CPB**
+
+9. Parse: buffer the bytes, then split on the newline and _.
+10. Display: one hand fills the LEDs, and different gestures split them. Matching gestures show solid color, then animate on a non-blocking timer.
