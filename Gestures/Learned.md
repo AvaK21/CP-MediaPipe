@@ -117,7 +117,7 @@ I have created several animations and fixed some issues. the animations and wrot
 | Restore `cp.pixels.brightness` in the clear function | Otherwise it carries over to the next gesture |
 
 
-## When I added the files for the pc in this repository and tested it the font of the openCV was off. I checked the versions of numpy, openCV, and mediapipe of the two repos and the configurations where different. 
+### When I added the files for the pc in this repository and tested it the font of the openCV was off. I checked the versions of numpy, openCV, and mediapipe of the two repos and the configurations where different. 
 ```
   python -c "import sys, cv2, numpy, mediapipe; print(sys.executable); print('cv2', cv2.__version__); print('numpy', numpy.__version__); print('mediapipe', mediapipe.__version__)"
 ```
